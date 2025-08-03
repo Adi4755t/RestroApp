@@ -1,0 +1,224 @@
+{% extends 'rest_app/base.html' %}
+
+{% block content %}
+<div>
+  <strong id="points-display">Points: {{ points }}</strong>
+  <div id="badge-display">{{ badge }}</div>
+</div>
+
+
+<div class="main-content">
+  <h1>Welcome to Our Restaurant</h1>
+
+  {% for category, items in categorized_items.items %}
+    <div class="category-section">
+      <h2 class="category-title">{{ category }}</h2>
+      <div class="carousel-wrapper">
+        
+
+        <div class="carousel" id="carousel-{{ forloop.counter0 }}">
+          {% for item in items %}
+            <div class="food-card">
+              {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.name }}">
+              {% endif %}
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.description }}</p>
+              <p class="price">₹{{ item.price }}</p>
+              <p>
+                ⭐ {{ item.rating }}
+                {% for i in "12345" %}
+                  {% if item.rating >= i|add:"0" %}
+                    <span style="color: gold;">★</span>
+                  {% else %}
+                    <span style="color: #ccc;">★</span>
+                  {% endif %}
+                {% endfor %}
+              </p>
+              <!-- Add to Cart: no page redirect -->
+<a href="{% url 'add_to_cart' item.pk %}"
+   onclick="givePoints('add_to_cart', '{{ item.name }}')"
+   class="btn">
+   Add to Cart
+</a>
+
+<!-- Buy Now: run points logic before redirect -->
+<a href="{% url 'buy_now' item.pk %}"
+   onclick="event.preventDefault(); givePoints('buy_now', '{{ item.name }}'); setTimeout(() => { window.location.href = this.href; }, 300);"
+   class="btn">
+   Buy Now
+</a>
+
+
+            
+            </div>
+          {% endfor %}
+ 
+        <button class="scroll-btn left" onclick="scrollCarouselLeft({{ forloop.counter0 }})">&#8592;</button>
+<button class="scroll-btn right" onclick="scrollCarouselRight({{ forloop.counter0 }})">&#8594;</button>
+
+
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<style>
+  .carousel-wrapper {
+    position: relative;
+    margin: 1.5rem 0;
+    overflow: hidden;
+  }
+
+  .carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  gap: 1rem;
+  padding: 1rem 0;
+  scroll-snap-type: x mandatory;
+}
+.food-card {
+  min-width: 250px;
+  scroll-snap-align: start;
+}
+
+
+  .carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  
+
+  .food-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  .scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #111;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 2;
+    border-radius: 10px;
+    transition: background 0.3s;
+  }
+
+  .scroll-btn:hover {
+    background: #ffaa00;
+    color: #111;
+  }
+
+  .scroll-btn.left {
+    left: 10px;
+  }
+
+  .scroll-btn.right {
+    right: 10px;
+  }
+  .scroll-btn {
+  background: rgba(0, 0, 0, 0.4);  /* Semi-transparent black */
+  color: white;
+  font-size: 2rem;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  transition: background 0.3s ease;
+  border-radius: 50%;
+}
+
+.scroll-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.scroll-btn.left {
+  left: 10px;
+}
+
+.scroll-btn.right {
+  right: 10px;
+}
+
+
+  @media (max-width: 600px) {
+    .scroll-btn {
+      display: none;
+    }
+
+    .food-card {
+      min-width: 80%;
+    }
+  }
+</style>
+
+
+<script>
+  function scrollCarouselLeft(index) {
+    const carousel = document.getElementById(`carousel-${index}`);
+    if (carousel) {
+      carousel.scrollBy({ left: -300, behavior: 'smooth' });
+      console.log("Scrolled left: ", carousel.scrollLeft);
+    }
+  }
+
+  function scrollCarouselRight(index) {
+    const carousel = document.getElementById(`carousel-${index}`);
+    if (carousel) {
+      carousel.scrollBy({ left: 300, behavior: 'smooth' });
+      console.log("Scrolled right: ", carousel.scrollLeft);
+    }
+  }
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+  const csrftoken = getCookie('csrftoken');
+  
+function givePoints(action, itemName) {
+  fetch("/points/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "X-CSRFToken": getCookie("csrftoken"),
+    },
+    body: new URLSearchParams({
+      action: action,
+      item_name: itemName,
+    }),
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("points-display").innerText = `Points: ${data.points}`;
+    if (data.badge) {
+      document.getElementById("badge-display").innerText = data.badge;
+    }
+  });
+}
+
+
+</script>
+
+{% endblock %}

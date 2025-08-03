@@ -1,0 +1,37 @@
+{% extends "rest_app/base.html" %}
+{% block content %}
+<h2>Thank you for buying {{ item.name }}!</h2>
+<p>🚚 Delivery will take <strong>3 days</strong>.</p>
+
+<h3>Live Location Tracker</h3>
+<div id="map" style="height: 400px; width: 100%;"></div>
+
+<a href="{% url 'home' %}" class="btn btn-primary mt-3">Back to Home</a>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            var lat = position.coords.latitude;
+            var lon = position.coords.longitude;
+
+            var map = L.map('map').setView([lat, lon], 13);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '© OpenStreetMap'
+            }).addTo(map);
+
+            L.marker([lat, lon]).addTo(map)
+                .bindPopup('You are here!')
+                .openPopup();
+        }, function(error) {
+            document.getElementById('map').innerText = "Unable to retrieve location.";
+            console.error(error);
+        });
+    } else {
+        document.getElementById('map').innerText = "Geolocation not supported.";
+    }
+});
+</script>
+{% endblock %}

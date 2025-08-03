@@ -1,0 +1,28 @@
+def signup(req):
+if request.method=="POST":
+form=usereg(request.POST)
+if form.is_valid():
+user=form.save()
+login(request,user)
+return redirect
+
+def login(request):
+if request.method=="POST":
+form=userauth(request.POST)
+if form.is_valid()
+value=form.getuser()
+if value exist:
+login(request,value)
+
+
+add_to_cart
+item=getob(produc,pk=pk
+if request.method
+items,created=getorcreate(add,item=item)
+if not created;
+item.quantity+1
+return redirect
+
+add_to_cart.filter(user=request.user)
+
+

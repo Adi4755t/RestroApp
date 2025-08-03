@@ -1,0 +1,15 @@
+{% extends "rest_app/base.html" %}
+{% block content %}
+<h2>Your Cart</h2>
+<ul>
+    {% for cart_item in items %}
+        <li>
+            {{ cart_item.item.name }} - Quantity: {{ cart_item.quantity }}
+            <a href="{% url 'remove_cart' cart_item.pk %}">Remove</a>
+        </li>
+    {% empty %}
+        <li>Your cart is empty.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'home' %}">Back to Home</a>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "rest_app/base.html" %}
+{% block content %}
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff4f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background-color: #ffe5b4; /* peach background */
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      width: 90%;
+      text-align: center;
+    }
+
+    h2 {
+      color: #cc6600;
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #dba47f;
+      font-size: 16px;
+      resize: vertical;
+      background-color: #fffdf9;
+      color: #333;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+      transition: border 0.3s ease;
+    }
+
+    textarea:focus {
+      border: 2px solid #ff9966;
+      outline: none;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 24px;
+      background-color: #ff9966;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e6734d;
+    }
+
+    .answer-box {
+      margin-top: 25px;
+      padding: 15px;
+      background-color: #fff1e6;
+      border-radius: 10px;
+      border: 1px solid #ffd1b3;
+    }
+
+    .answer-box h3 {
+      margin-top: 0;
+      color: #cc5500;
+    }
+  </style>
+
+  <div class="form-container">
+    <h2>Ask something about the menu</h2>
+    <form method="POST">
+      {% csrf_token %}
+      <textarea name="user_query" rows="4" placeholder="Type your question here...">{{ user_query }}</textarea><br>
+      <button type="submit">Ask</button>
+    </form>
+
+    {% if answer %}
+      <div class="answer-box">
+        <h3>AI Says:</h3>
+        <p>{{ answer }}</p>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

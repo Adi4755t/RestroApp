@@ -1,0 +1,357 @@
+/* main.css for restaurant home, cart, and buy-now aesthetic */
+
+body {
+    font-family: 'Space Mono', monospace;
+    background-color: #fdfaf6;
+    color: #333;
+    padding: 1rem;
+    margin: 0;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Mono', monospace;
+    font-weight: 600;
+    color: #222;
+}
+
+h1 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    border-bottom: 2px dashed #444;
+    padding-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed #999;
+}
+
+h2::after {
+    content: "✦";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    font-size: 1.2rem;
+    color: #888;
+}
+
+.category-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.food-card {
+    background: #fff;
+    border: 1px dashed #ccc;
+    border-radius: 12px;
+    padding: 1rem;
+    width: 220px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.food-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.food-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    border: 1px solid #eee;
+}
+
+.food-card h3 {
+    font-size: 1.2rem;
+    margin: 0.5rem 0;
+}
+
+.food-card p {
+    font-size: 0.9rem;
+    margin: 0.3rem 0;
+}
+
+.food-card p.price {
+    font-weight: bold;
+    color: #111;
+}
+
+.food-card p.rating {
+    color: #ffaa00;
+    font-size: 1rem;
+}
+
+.food-card a {
+    display: inline-block;
+    margin: 0.3rem;
+    padding: 0.4rem 0.8rem;
+    background: #111;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: background 0.3s;
+}
+
+.food-card a:hover {
+    background: #ffaa00;
+    color: #111;
+}
+
+/* Navbar styling */
+#navbar {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.95rem;
+}
+
+#navbar a {
+    color: #111;
+    font-weight: 600;
+    text-decoration: none;
+    margin-right: 1rem;
+    transition: color 0.3s;
+}
+
+#navbar a:hover {
+    color: #ffaa00;
+}
+
+/* Hamburger and menu styling */
+.hamburger {
+    font-size: 1.5rem;
+    position: fixed;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+}
+
+.menu {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 40px;
+    right: 20px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0.5rem;
+}
+
+.menu.show {
+    display: flex;
+}
+
+.menu a, .menu button {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Roboto', sans-serif;
+    transition: background 0.2s;
+}
+
+.menu a:hover, .menu button:hover {
+    background: #f0f0f0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .category-row {
+        flex-direction: column;
+        align-items: center;
+    }
+    .food-card {
+        width: 90%;
+    }
+}
+#contactModal {
+    display: none; /* Keep hidden by default */
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#contactModal.show {
+    display: flex; /* Show when needed */
+}
+/* Contact Modal inner styling */
+#contactModal .modal-content {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    max-width: 350px;
+    width: 90%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    font-family: 'Space Mono', monospace;
+    position: relative;
+}
+
+#contactModal h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+#contactModal label {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+#contactModal input[type="text"],
+#contactModal textarea {
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-top: 0.3rem;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.95rem;
+}
+
+#contactModal button[type="submit"],
+#contactModal button[type="button"] {
+    padding: 0.5rem;
+    margin-top: 0.7rem;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+    transition: background 0.3s;
+}
+
+#contactModal button[type="submit"]:hover,
+#contactModal button[type="button"]:hover {
+    background: #ffaa00;
+    color: #111;
+}
+
+#contactModal form {
+    display: flex;
+    flex-direction: column;
+}
+/* Centered Capsule Navbar */
+#navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111;
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    display: flex;
+    gap: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 999;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#navbar:hover {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+#navbar a {
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: #222;
+    padding: 0.4rem 0.8rem;
+    border-radius: 25px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+#navbar a:hover {
+    background: #ffaa00;
+    color: #111;
+    transform: scale(1.1);
+}
+.main-content {
+    margin-top: 100px; /* leaves space below navbar */
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    color: #333;
+}
+
+.main-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    color: #111;
+}
+/* Hamburger Styling */
+.hamburger {
+    font-size: 2rem;
+    cursor: pointer;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001;
+    color: #111;
+    transition: transform 0.3s;
+}
+
+.hamburger:hover {
+    transform: scale(1.1);
+    color: #ffaa00;
+}
+
+/* Sidebar Styling */
+#sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    top: 0;
+    right: 0;
+    background-color: #111;
+    overflow-x: hidden;
+    transition: 0.4s;
+    padding-top: 60px;
+    z-index: 1000;
+}
+
+#sidebar a {
+    padding: 10px 20px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    color: #fff;
+    display: block;
+    transition: 0.3s;
+    font-family: 'Space Mono', monospace;
+    border-bottom: 1px solid #333;
+}
+
+#sidebar a:hover {
+    background: #ffaa00;
+    color: #111;
+}
+
+#sidebar .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 2rem;
+    color: #fff;
+}

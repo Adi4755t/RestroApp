@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurant App</title>
+    <link rel="stylesheet" href="{% static 'rest_app/main.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+</head>
+
+<body>
+    <!-- Centered Capsule Navbar -->
+    <div id="navbar">
+        <a href="{% url 'home' %}">🏠 Home</a>
+        <a href="{% url 'logout' %}">🔓 Logout</a>
+        <a href="{% url 'restaurant_faq_chat' %}">Ask our Ai 💗</a>
+        <a href="{% url 'profile' %}">My Profile</a>
+
+    </div>
+
+    <!-- Hamburger Button -->
+    <span class="hamburger" id="hamburger" onclick="toggleSidebar()">☰</span>
+
+
+    <!-- Sidebar -->
+    <div id="sidebar">
+        <a href="#" class="close-btn" onclick="toggleSidebar()">&times;</a>
+        <a href="{% url 'add_cart_view' %}">🛒 View Cart</a>
+        <a href="#" onclick="openContactForm()">📞 Contact</a>
+        <a href="{% url 'restaurant_faq_chat' %}">Ask our Ai 💗</a>
+        <a href="{% url 'profile' %}">My Profile</a>
+
+    </div>
+
+    {% block content %}{% endblock %}
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <h3>Contact Us</h3>
+            <form method="post" action="{% url 'contact' %}">
+                {% csrf_token %}
+                <label for="name">Name:</label>
+                <input type="text" name="name" required>
+                <label for="description">Reason:</label>
+                <textarea name="description" rows="3" required></textarea>
+                <button type="submit">Place Call</button>
+                <button type="button" onclick="closeContactForm()">Close</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    const hamburger = document.getElementById("hamburger");
+
+    if (sidebar.style.width === "250px") {
+        sidebar.style.width = "0";
+        hamburger.style.display = "block";
+    } else {
+        sidebar.style.width = "250px";
+        hamburger.style.display = "none";
+    }
+}
+
+function openContactForm() {
+    document.getElementById('contactModal').classList.add('show');
+    document.getElementById('sidebar').style.width = "0";
+    document.getElementById('hamburger').style.display = "block";
+}
+
+function closeContactForm() {
+    document.getElementById('contactModal').classList.remove('show');
+}
+</script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</body>
+</html>
